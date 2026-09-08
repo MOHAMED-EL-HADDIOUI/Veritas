@@ -191,3 +191,7 @@ def test_budget_periods_and_depth():
     assert report('tenant', 'monthly')['pt'] == 2.0
     u = c.get('/v1/system/usage?period=daily').json()
     assert 'queue_depth' in u and 'dlq_depth' in u and u['period'] == 'daily'
+def test_passwords_no_length_limit():
+    from packages.security.passwords import hash_password, verify_password
+    h = hash_password('x' * 200)
+    assert verify_password('x' * 200, h) and not verify_password('y', h) and not verify_password('x', 'garbage')
