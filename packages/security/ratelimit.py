@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 import time
+
 from fastapi import Request
 from fastapi.responses import JSONResponse
+
 """Redis-backed rate limiting w/ memory fallback. 429 + Retry-After."""
 WINDOWS: dict[str, list[float]] = {}
 LIMITS = {"ip": (100, 60), "user": (200, 60), "tenant": (1000, 60), "project": (500, 60), "key": (100, 60)}

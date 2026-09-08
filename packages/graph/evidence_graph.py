@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import networkx as nx
+
 G = nx.MultiDiGraph()
 REL = ["SOURCE_OF","CONTAINS","MENTIONS","SUPPORTS","CONTRADICTS","DERIVED_FROM","CITES","AUTHORED_BY","PUBLISHED_BY","RELATED_TO","DEPENDS_ON","VALIDATED_BY","REFUTES","CORROBORATES"]
 def add_node(nid, kind, **attrs): G.add_node(nid, kind=kind, **attrs)

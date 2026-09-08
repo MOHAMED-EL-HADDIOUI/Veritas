@@ -1,14 +1,20 @@
 from __future__ import annotations
+
 import time
-from packages.common.ids import new_id
-from packages.evidence.store import STORE
-from packages.evidence.ingestion import ingest
-from packages.reasoning.agents import run_pipeline
-from packages.verification import pipeline as VP, auditor as AU
-from packages.graph import evidence_graph as G
-from packages.provenance import lineage, audit as AUD
-from packages.common.events import BUS, Event
+
 from apps.api import db
+from packages.common.events import BUS, Event
+from packages.common.ids import new_id
+from packages.evidence.ingestion import ingest
+from packages.evidence.store import STORE
+from packages.graph import evidence_graph as G
+from packages.provenance import audit as AUD
+from packages.provenance import lineage
+from packages.reasoning.agents import run_pipeline
+from packages.verification import auditor as AU
+from packages.verification import pipeline as VP
+
+
 async def ingest_text(filename, content, title="", strategy="semantic", tenant="default", published_at=None, authority=0.7):
     import datetime
     if len(content.encode("utf-8")) > 25 * 1024 * 1024: raise ValueError("document too large")
@@ -43,8 +49,8 @@ async def ingest_text(filename, content, title="", strategy="semantic", tenant="
     finally: s.close()
     return {"source_id": sid, "document_id": doc["id"], "chunks": len(chunks), "content_hash": doc["content_hash"]}
 async def ask(question, mode="BALANCED", tenant="default", as_of=None):
-    from packages.observability.cost import SEMCACHE, log_usage
     from packages.admin.flags import enabled
+    from packages.observability.cost import SEMCACHE, log_usage
     _ckey = f"{tenant}:{mode}:{as_of}:{question}"
     if enabled("ENABLE_SEMANTIC_CACHE"):
         hit = SEMCACHE.get(_ckey)

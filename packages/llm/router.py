@@ -1,6 +1,16 @@
 from __future__ import annotations
+
 import os
-from packages.llm.providers import (LocalLLM, OpenAIProvider, AnthropicProvider, GoogleProvider, OllamaProvider, VLLMProvider)
+
+from packages.llm.providers import (
+    AnthropicProvider,
+    GoogleProvider,
+    LocalLLM,
+    OllamaProvider,
+    OpenAIProvider,
+    VLLMProvider,
+)
+
 # Cost control: cheap models for extraction/classification, strong models for synthesis/contradiction.
 CHEAP_TASKS = {"extraction", "classification", "dedup", "nli", "rewrite", "metadata"}
 STRONG_TASKS = {"synthesis", "ambiguity", "contradiction", "high_risk"}

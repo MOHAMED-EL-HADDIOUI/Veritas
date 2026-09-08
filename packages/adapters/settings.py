@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 import os
+
+
 def get(name: str, default="") -> str: return os.getenv(name, default)
 USE_PG = bool(os.getenv("DATABASE_URL", "").startswith(("postgres", "postgresql")))
 NEO4J_URI = os.getenv("NEO4J_URI", "")

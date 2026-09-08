@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+
 def lineage_clusters(evidences: list[dict]) -> dict:
     seen: dict[str,dict] = {}
     for e in evidences:

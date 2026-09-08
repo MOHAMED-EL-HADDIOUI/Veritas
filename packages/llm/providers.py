@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import os
 from typing import Protocol
+
+
 class LLMProvider(Protocol):
     async def generate(self, prompt: str, **kw) -> str: ...
 class EmbeddingProvider(Protocol):

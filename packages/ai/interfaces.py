@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 from typing import Protocol
+
+
 # Strict provider abstraction. No model downloads in default path.
 class LLMProvider(Protocol):
     async def generate(self, prompt: str, **kw) -> str: ...

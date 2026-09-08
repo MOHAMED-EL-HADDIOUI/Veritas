@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 from pydantic import BaseModel
+
+
 class AskIn(BaseModel):
     question: str; mode: str = "BALANCED"; top_k: int = 6; as_of: str | None = None
 class IngestIn(BaseModel):

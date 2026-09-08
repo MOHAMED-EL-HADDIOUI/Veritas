@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 """Lexical index: OpenSearch REST when OPENSEARCH_URL set, else in-memory BM25 (retrieval.hybrid)."""
 from packages.adapters import settings as S
+
+
 class LexicalIndex:
     def __init__(self, index="veritas-chunks"):
         self.index = index; self.backend = "opensearch" if S.OPENSEARCH_URL else "memory"

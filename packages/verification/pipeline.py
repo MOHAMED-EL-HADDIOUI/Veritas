@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+
 def decide(claims, contradictions, confidence, coverage) -> tuple[str,bool]:
     if not claims: return "REFUSE_UNSUPPORTED", True
     unsup = [c for c in claims if c.get("evidence_count",0)==0]

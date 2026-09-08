@@ -1,11 +1,14 @@
-from packages.adapters.vector import VectorStore
-from packages.adapters.cache import Cache
-from packages.adapters.objectstore import ObjectStore
-from packages.adapters.graph_backend import GraphBackend
-from packages.adapters.search import LexicalIndex
-from packages.adapters.queue import Queue
-from packages.common.events import Event
 import asyncio
+
+from packages.adapters.cache import Cache
+from packages.adapters.graph_backend import GraphBackend
+from packages.adapters.objectstore import ObjectStore
+from packages.adapters.queue import Queue
+from packages.adapters.search import LexicalIndex
+from packages.adapters.vector import VectorStore
+from packages.common.events import Event
+
+
 def test_vector_local():
     v = VectorStore(); v.fit(["hello world"]); vecs = v.embed(["hello"])
     assert len(vecs[0]) == 256

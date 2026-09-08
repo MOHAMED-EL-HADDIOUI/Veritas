@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+
 def compute(evidences, contradiction_penalty=0.0, coverage=1.0) -> dict:
     """Calibrated deterministic confidence.
 

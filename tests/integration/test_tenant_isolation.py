@@ -1,8 +1,11 @@
+import asyncio
+
 from fastapi.testclient import TestClient
+
 from apps.api.main import app
 from apps.api.service import ingest_text
 from packages.evidence.store import STORE
-import asyncio
+
 c = TestClient(app)
 TA = "tenantA"; TB = "tenantB"
 def setup_module():

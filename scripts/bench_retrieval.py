@@ -1,7 +1,14 @@
 from __future__ import annotations
+
 """Retrieval benchmark: Recall@5/10, MRR, NDCG, P@K, citation P/R on deterministic mini-corpus."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
 import asyncio
 import math
+
 DOCS = [("d1", "Helios revenue was $8.4B in fiscal 2025 with audited statements."),
         ("d2", "Helios was founded in 1998 in Berlin by engineers."),
         ("d3", "Mara Voss served as chief executive of Helios since 2021."),

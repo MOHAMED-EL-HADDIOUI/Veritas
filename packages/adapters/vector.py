@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 """Embedding store: pgvector when DATABASE_URL is postgres + pgvector present, else local TF-IDF."""
-from packages.embeddings.local_tfidf import TfidfEmbedder
 from packages.adapters import settings as S
+from packages.embeddings.local_tfidf import TfidfEmbedder
+
+
 class VectorStore:
     def __init__(self):
         self.backend = "pgvector" if (S.USE_PG) else "local"
@@ -16,6 +19,7 @@ class VectorStore:
         return vecs
     def _pg_upsert(self, vecs):
         from sqlalchemy import text as _t
+
         from apps.api.db import engine
         with engine.begin() as cx:
             cx.execute(_t("CREATE EXTENSION IF NOT EXISTS vector"))

@@ -2,6 +2,8 @@ import json
 import logging
 import sys
 import time
+
+
 def get_logger(service: str):
     lg = logging.getLogger(service)
     if not lg.handlers:

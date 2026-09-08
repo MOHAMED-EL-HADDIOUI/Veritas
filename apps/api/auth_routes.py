@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
 from passlib.context import CryptContext
-from packages.security.auth import token, ROLES
+from pydantic import BaseModel
+
+from packages.security.auth import ROLES, token
+
 pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
 USERS: dict[str, dict] = {}
 router = APIRouter()

@@ -1,8 +1,11 @@
 import hashlib
-import pytest
+
 import boto3
+import pytest
 from botocore.exceptions import ClientError
+
 from tests.integration.live.hosts import MINIO, reachable
+
 pytestmark = pytest.mark.skipif(not reachable("localhost", 9002), reason="no live minio")
 BUCKET = "veritas-live"
 def s3():

@@ -1,6 +1,10 @@
 from __future__ import annotations
+
 import time
+
 from packages.adapters import settings as S
+
+
 class Cache:
     """Redis when REDIS_URL set, else in-memory TTL dict. Never source of truth."""
     def __init__(self):

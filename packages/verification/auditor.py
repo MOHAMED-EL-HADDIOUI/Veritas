@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+
 def audit(answer: dict, claims: list[dict], evidences: list[dict], contradictions: list[dict], confidence: float) -> dict:
     checks = {}
     checks["claim_extraction"] = len(claims) > 0

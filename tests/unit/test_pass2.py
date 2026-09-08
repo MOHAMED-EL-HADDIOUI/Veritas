@@ -1,9 +1,18 @@
 import asyncio
+
 from fastapi.testclient import TestClient
+
 from apps.api.main import app
+
 c = TestClient(app)
 def test_ai_deterministic():
-    from packages.ai.deterministic import (DeterministicLLM, DeterministicEmbeddings, DeterministicReranker, DeterministicNLI, DeterministicClaims)
+    from packages.ai.deterministic import (
+        DeterministicClaims,
+        DeterministicEmbeddings,
+        DeterministicLLM,
+        DeterministicNLI,
+        DeterministicReranker,
+    )
     assert asyncio.run(DeterministicLLM().generate("hello prompt here"))[:12] == "MOCK-ANSWER["
     assert asyncio.run(DeterministicLLM().structured_generate("p", {"properties": {"a": {}}}))["a"] == "mock-a"
     assert asyncio.run(DeterministicLLM().health())["available"] is True
@@ -15,10 +24,10 @@ def test_ai_deterministic():
     assert asyncio.run(DeterministicNLI().health())["available"] is True
     assert asyncio.run(DeterministicClaims().extract("The sky is blue during daytime hours. Water is wet in liquid form."))
 def test_ai_registry_router_modes(monkeypatch):
-    from packages.ai.registry import health_all
-    from packages.ai.router import model_for, llm_for
-    from packages.ai.modes import ai_mode
     from packages.ai.deterministic import DeterministicLLM
+    from packages.ai.modes import ai_mode
+    from packages.ai.registry import health_all
+    from packages.ai.router import llm_for, model_for
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     rows = asyncio.run(health_all())
     det = [r for r in rows if r["provider"] == "deterministic"]
@@ -37,8 +46,9 @@ def test_admin_config():
     assert out["version"] == v0 + 1
     assert get()["values"]["note"] == "t"
 def test_runs_diff():
-    from packages.provenance import runs as R
     import pytest
+
+    from packages.provenance import runs as R
     R.save("a1", {"question": "q", "claims": [{"claim_id": "c1", "evidence": [{"quote": "x", "source_id": "s"}]}], "overall_confidence": 0.5, "decision": "ANSWER"})
     R.save("a2", {"question": "q", "claims": [], "overall_confidence": 0.7, "decision": "ANSWER_WITH_CAVEATS"})
     d = R.diff("a1", "a2")
@@ -58,7 +68,7 @@ def test_eval_api():
     run = c.post("/v1/evaluation/runs", json={"dataset_id": ds["id"]}).json()
     assert run["pass_rate"] >= 0.0
 def test_answers_replay_diff_debug():
-    from apps.api.service import ingest_text, ask
+    from apps.api.service import ask, ingest_text
     from packages.evidence.store import STORE
     async def go():
         STORE.reset()
@@ -76,8 +86,9 @@ def test_answers_replay_diff_debug():
     assert c.get("/v1/research/nope/retrieval-debug").status_code == 404
     assert "issues" in c.get("/v1/system/integrity").json()
 def test_review_transitions():
-    from apps.api import db
     import uuid
+
+    from apps.api import db
     rid = f"rev-{uuid.uuid4().hex[:8]}"
     s = db.Session(); s.add(db.ReviewRow(id=rid, question="q?")); s.commit(); s.close()
     assert c.post(f"/v1/review/tasks/{rid}/decision", json={"action": "in_review"}).json()["status"] == "IN_REVIEW"
@@ -115,7 +126,8 @@ def test_web_research_validation():
     assert c.post('/v1/research/web', json={'url': 'ftp://x'}).status_code == 422
 def test_as_of_excludes_future_evidence():
     import asyncio as _a
-    from apps.api.service import ingest_text, ask
+
+    from apps.api.service import ask, ingest_text
     from packages.evidence.store import STORE
     from packages.observability.cost import SEMCACHE
     async def go():
@@ -128,8 +140,9 @@ def test_as_of_excludes_future_evidence():
     assert 'KNOWN-2099' in now_ev['answer']
     assert past['decision'] == 'REFUSE_UNSUPPORTED'
 def test_retention_policy():
-    from scripts.retention import run as _ret
     import time as _t
+
+    from scripts.retention import run as _ret
     store = {'old': {'ts': _t.time() - 400 * 86400}, 'new': {'ts': _t.time()}}
     out = _ret(store)
     assert out['removed_answers'] == 1 and 'old' not in store and 'new' in store and out['audit_protected'] is True
@@ -137,14 +150,17 @@ def test_metrics_fallback(monkeypatch):
     import sys as _s
     monkeypatch.setitem(_s.modules, 'prometheus_client', None)
     import importlib as _il
+
     import packages.observability.metrics as _m
     _il.reload(_m)
     assert _m.generate_latest() == b'' and _m.REQ is None
     monkeypatch.undo(); _il.reload(_m)
 def test_idempotency_branches():
     import asyncio as _a
-    from packages.security.idempotency_dec import idempotent_endpoint as _dec
+
     from fastapi import Request as _R
+
+    from packages.security.idempotency_dec import idempotent_endpoint as _dec
     async def plain(x: int, **kw): return {'x': x}
     scope = {'type': 'http', 'method': 'POST', 'path': '/v1/other', 'headers': [], 'query_string': b'', 'server': ('t', 80), 'scheme': 'http'}
     req = _R(scope, receive=None)
@@ -157,15 +173,17 @@ def test_idempotency_branches():
     assert out2 == 'str-ok'
 def test_ratelimit_bad_auth_passthrough():
     import asyncio as _a
-    from packages.security.ratelimit import middleware as _mw
+
     from fastapi import Request as _R
     from fastapi.responses import JSONResponse as _J
+
+    from packages.security.ratelimit import middleware as _mw
     async def nxt(req): return _J({'ok': True})
     scope = {'type': 'http', 'method': 'GET', 'path': '/health', 'headers': [(b'authorization', b'Bearer garbage')], 'query_string': b'', 'server': ('t', 80), 'scheme': 'http'}
     out = _a.run(_mw(_R(scope, receive=None), nxt))
     assert out.status_code == 200
 def test_budget_periods_and_depth():
-    from packages.observability.budgets import charge, report, SPEND, LEDGER
+    from packages.observability.budgets import LEDGER, SPEND, charge, report
     SPEND.clear(); LEDGER.clear()
     charge(tenant='pt', cost_usd=2.0)
     assert report('tenant', 'daily')['pt'] == 2.0

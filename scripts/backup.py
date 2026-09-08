@@ -1,8 +1,13 @@
 from __future__ import annotations
+
 """Backup/restore: sqlite file + objectstore dir + config json."""
-import sys
-import tarfile
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+import tarfile
+
 ROOT = pathlib.Path(".")
 def backup(dest="backup-veritas.tar.gz"):
     with tarfile.open(dest, "w:gz") as t:

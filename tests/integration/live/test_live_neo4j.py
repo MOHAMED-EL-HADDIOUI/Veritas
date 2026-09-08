@@ -1,6 +1,8 @@
 import pytest
 from neo4j import GraphDatabase
+
 from tests.integration.live.hosts import NEO4J, reachable
+
 pytestmark = pytest.mark.skipif(not reachable("localhost", 7687), reason="no live neo4j")
 def db():
     return GraphDatabase.driver(NEO4J, auth=("neo4j", "veritas123"))

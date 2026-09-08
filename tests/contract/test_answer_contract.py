@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
+
 from apps.api.main import app
+
 c = TestClient(app)
 def test_contract():
     c.post("/v1/ingestion/jobs", json={"filename":"b.txt","content":"The Eiffel Tower is in Paris. Section 1."})

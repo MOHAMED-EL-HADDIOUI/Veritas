@@ -1,11 +1,14 @@
 from __future__ import annotations
+
 import functools
-from functools import wraps
 import inspect
-import typing
 import types
+import typing
+from functools import wraps
+
 from fastapi import Request
 from fastapi.responses import JSONResponse
+
 from packages.resilience.policy import idempotent
 
 PATHS = ("/v1/research", "/v1/questions", "/v1/verify", "/v1/documents", "/v1/ingestion/jobs",

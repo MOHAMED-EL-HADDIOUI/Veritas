@@ -1,21 +1,24 @@
 from __future__ import annotations
+
+import json
 import time
+
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from apps.api.schemas import AskIn, IngestIn, ReviewDecision
-from apps.api import service
-from apps.api import db
-from packages.common.errors import err
-from packages.security.auth import decode
-from packages.observability.metrics import REQ, LAT, generate_latest
-from packages.graph.evidence_graph import CYPHER, G
-from packages.common.events import BUS
-import json
+
+from apps.api import db, service
 from apps.api.auth_routes import router as auth_router
 from apps.api.evidence_modes_routes import router as modes_router
+from apps.api.schemas import AskIn, IngestIn, ReviewDecision
+from packages.common.errors import err
+from packages.common.events import BUS
 from packages.common.ids import new_id as _nid
+from packages.graph.evidence_graph import CYPHER, G
+from packages.observability.metrics import LAT, REQ, generate_latest
+from packages.security.auth import decode
 from packages.security.idempotency_dec import idempotent_endpoint
+
 app = FastAPI(title="Veritas", version="1.0.0", description="Evidence-Based AI Intelligence Platform. NEVER ANSWER WITHOUT EVIDENCE.")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 def tenant_of(auth: str | None) -> str:
@@ -122,7 +125,7 @@ async def decide(rid: str, b: ReviewDecision, request: Request):
         cur = str(r.status)
         if nxt not in ALLOWED_TRANSITIONS.get(cur, set()):
             raise HTTPException(422, f"illegal transition {cur} -> {nxt}")
-        setattr(r, "status", nxt); s.commit()
+        r.status = nxt; s.commit()
         BUS.publish(__import__("packages.common.events", fromlist=["Event"]).Event(event_type="review.completed", payload={"id": rid, "action": nxt, "note": b.note}))
         return {"id": rid, "status": nxt}
     finally: s.close()
@@ -146,9 +149,9 @@ async def models():
     return {"models": await health_all(), "ai_mode": __import__("os").getenv("VERITAS_AI_MODE", "mock")}
 @app.get("/v1/system/usage")
 def usage(groupby: str = "tenant", period: str = "total"):
-    from packages.observability.budgets import report, LIMITS, ALERTS
-    from packages.observability.cost import USAGE
     from packages.common.events import BUS as _BUS
+    from packages.observability.budgets import ALERTS, LIMITS, report
+    from packages.observability.cost import USAGE
     return {"usage": USAGE, "by": report(groupby, period), "period": period,
             "limits": LIMITS, "alerts": ALERTS[-10:], "queue_depth": len(_BUS.events), "dlq_depth": len(_BUS.dlq)}
 @app.get("/v1/admin/config")
@@ -192,8 +195,8 @@ def project_list(authorization: str | None = Header(None)):
 @app.get("/ready")
 def ready():
     import os as _o
-    import time as _t
     import sqlite3
+    import time as _t
     deps = {}
     try:
         _c = sqlite3.connect("./veritas.db"); _c.execute("SELECT 1"); deps["sqlite"] = "up"
@@ -223,6 +226,7 @@ async def request_ids(request: Request, call_next):
     resp.headers['X-Request-ID'] = rid
     return resp
 import os as _os2
+
 if _os2.getenv('VERITAS_RATE_LIMIT', '1') == '1':
     from packages.security.ratelimit import middleware as _rl
     app.middleware('http')(_rl)

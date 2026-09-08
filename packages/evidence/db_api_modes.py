@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 import hashlib
 import json
 import time
+
 from packages.common.ids import new_id
+
 ALLOWED_SQL = ("SELECT", "WITH")
 async def database_evidence(db_url: str, query: str, tenant_id="default") -> dict:
     """Direct DB evidence (spec #23): read-only query becomes immutable evidence."""

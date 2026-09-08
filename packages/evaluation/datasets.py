@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 import json
 import pathlib
+
 from packages.common.ids import new_id
+
 DIR = pathlib.Path("datasets"); DIR.mkdir(exist_ok=True)
 SETS: dict[str, dict] = {}
 def create(name: str, examples: list[dict]) -> dict:

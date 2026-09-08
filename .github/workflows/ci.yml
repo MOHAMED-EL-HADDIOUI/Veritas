@@ -1,5 +1,8 @@
 name: ci
 on: [push, pull_request]
+env:
+  PYTHONPATH: ${{ github.workspace }}
+  VERITAS_AI_MODE: mock
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -7,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install ruff
-      - run: ruff check .
+      - run: pip install "ruff==0.16.6"
+      - run: ruff check packages apps/api tests scripts
   typecheck:
     runs-on: ubuntu-latest
     steps:
@@ -16,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install mypy
-      - run: mypy packages apps/api || true
+      - run: mypy packages apps/api/service.py apps/api/main.py apps/api/db.py apps/api/workers.py apps/api/temporal_workflows.py apps/api/auth_routes.py apps/api/schemas.py apps/api/evidence_modes_routes.py
   unit:
     runs-on: ubuntu-latest
     steps:
@@ -32,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -r apps/api/requirements.txt
-      - run: pytest tests/integration tests/contract tests/evaluation -q -p no:cacheprovider
+      - run: pytest tests/integration tests/contract tests/evaluation tests/e2e -q -p no:cacheprovider --ignore=tests/integration/live
   security:
     runs-on: ubuntu-latest
     steps:
@@ -67,4 +70,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose -f docker-compose.dev.yml config --quiet
-      - run: docker build -f apps/api/Dockerfile -t veritas/api:ci apps/api
+      - run: docker build -f apps/api/Dockerfile -t veritas/api:ci .

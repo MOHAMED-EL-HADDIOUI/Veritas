@@ -2,12 +2,15 @@ import asyncio
 import functools
 import json
 import uuid
+
 import pytest
-from aiokafka import AIOKafkaProducer, AIOKafkaConsumer
+from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
 from aiokafka.admin import AIOKafkaAdminClient, NewTopic
-from aiokafka.errors import TopicAlreadyExistsError, KafkaConnectionError, UnknownTopicOrPartitionError
+from aiokafka.errors import KafkaConnectionError, TopicAlreadyExistsError, UnknownTopicOrPartitionError
+
+from packages.resilience.policy import DLQ, dead_letter, idempotent
 from tests.integration.live.hosts import KAFKA, kafka_reachable
-from packages.resilience.policy import idempotent, dead_letter, DLQ
+
 pytestmark = pytest.mark.skipif(not kafka_reachable(), reason="no live kafka")
 TOPIC = "veritas-live-test"
 ENV_SKIP = (TimeoutError, asyncio.TimeoutError, KafkaConnectionError, UnknownTopicOrPartitionError, OSError, ConnectionError)

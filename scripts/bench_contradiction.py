@@ -1,10 +1,19 @@
 from __future__ import annotations
+
 """Contradiction benchmark: precision/recall/F1 + confusion over 7 classes."""
-import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+import json
+
 from packages.reasoning.contradiction import classify
+
+
 def main():
-    rows = [json.loads(line) for line in pathlib.Path("tests/evaluation/contradiction_cases.jsonl").read_text().splitlines()]
+    _root = pathlib.Path(__file__).resolve().parents[1]
+    rows = [json.loads(line) for line in (_root / "tests/evaluation/contradiction_cases.jsonl").read_text().splitlines()]
     labels = sorted({r["label"] for r in rows})
     conf = {t: {p: 0 for p in labels} for t in labels}
     for r in rows:

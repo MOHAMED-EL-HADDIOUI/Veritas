@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 """Immutable research run history for replay + diff."""
 RUNS: dict[str, dict] = {}
 def save(answer_id: str, record: dict): RUNS[answer_id] = record; return record

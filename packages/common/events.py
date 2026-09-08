@@ -1,7 +1,11 @@
 from __future__ import annotations
-from pydantic import BaseModel, Field
+
 from datetime import datetime, timezone
+
+from pydantic import BaseModel, Field
+
 from packages.common.ids import new_id
+
 TOPICS = ["source.created","source.updated","source.deleted","document.ingested","document.parsed","document.chunked","document.embedded","retrieval.requested","retrieval.completed","claim.extracted","claim.verified","contradiction.detected","answer.generated","answer.verified","review.created","review.completed"]
 class Event(BaseModel):
     event_type: str

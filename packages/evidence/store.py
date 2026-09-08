@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 from packages.embeddings.local_tfidf import TfidfEmbedder
+
+
 class EvidenceStore:
     def __init__(self):
         self.sources: dict[str,dict] = {}; self.documents: dict[str,dict] = {}

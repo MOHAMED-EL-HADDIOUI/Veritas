@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 STORE: dict[str, dict] = {}
 def register(name: str, template: str, version: int = 1, model="local", temperature=0.0, system=""):
     STORE[name] = {"template": template, "version": version, "model": model, "temperature": temperature, "system": system}

@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 """EvidenceIntegrityWorkflow: periodic consistency checker + reports."""
+from packages.common.hashing import sha256_text
 from packages.evidence.store import STORE
 from packages.graph import evidence_graph as G
-from packages.common.hashing import sha256_text
+
+
 def check() -> dict:
     issues = []
     chunk_ids = set(STORE.chunks)  # snapshot guard for iteration stability

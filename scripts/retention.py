@@ -1,6 +1,14 @@
 from __future__ import annotations
+
 """Configurable retention: answers/evidence/cache expire; audit logs never auto-delete."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
 import time
+
+
 def run(answers: dict, now=None, policy=None) -> dict:
     now = now or time.time()
     policy = policy or {"answers": 365 * 86400}

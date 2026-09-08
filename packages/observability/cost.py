@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 # USD per 1M tokens (input, output). Local = 0.
 PRICES = {"gpt-4o": (2.50, 10.00), "gpt-4o-mini": (0.15, 0.60), "claude-3-5-haiku-latest": (0.80, 4.00),
           "gemini-1.5-flash": (0.075, 0.30), "llama3.1": (0.0, 0.0), "local": (0.0, 0.0), "default": (0.0, 0.0)}

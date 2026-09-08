@@ -1,10 +1,14 @@
 import asyncio
+
 import pytest
-from packages.adapters.vector import VectorStore
+
 from packages.adapters.queue import Queue
 from packages.adapters.search import LexicalIndex
+from packages.adapters.vector import VectorStore
 from packages.common.events import Event
-from packages.resilience.policy import with_retry, dead_letter, DLQ
+from packages.resilience.policy import DLQ, dead_letter, with_retry
+
+
 def test_vector_pg_failure_falls_back_explicit(monkeypatch, capsys):
     import packages.adapters.settings as S
     monkeypatch.setattr(S, "USE_PG", True)

@@ -1,7 +1,15 @@
 from __future__ import annotations
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
 import asyncio
-from apps.api.service import ingest_text, ask
+
+from apps.api.service import ask, ingest_text
 from packages.evidence.store import STORE
+
 SEED = [
  ("annual_report_2025.txt", "Company X revenue was $4.2B in fiscal 2025. See Results page 14 section 3. Audited.", "Annual Report 2025"),
  ("financial_db.json", "{\"company\": \"X\", \"year\": 2025, \"revenue\": \"4.2B\"}", "Financial Database"),

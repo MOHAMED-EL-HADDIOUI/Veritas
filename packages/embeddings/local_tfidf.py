@@ -1,8 +1,10 @@
 from __future__ import annotations
+
 import hashlib
 import math
 import re
 from collections import Counter
+
 TOK = re.compile(r"[a-z0-9]+")
 def tok(t: str): return TOK.findall(t.lower())
 def _idx(word: str, dim: int) -> int:

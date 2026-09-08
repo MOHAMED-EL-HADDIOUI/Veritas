@@ -1,7 +1,10 @@
 import pathlib
-import pytest
+
 import pg8000.dbapi as pg
+import pytest
+
 from tests.integration.live.hosts import PG, reachable
+
 pytestmark = pytest.mark.skipif(not reachable(PG["host"], PG["port"]), reason="no live postgres")
 def conn(db="veritas"):
     return pg.connect(**{**PG, "database": db}, timeout=15)

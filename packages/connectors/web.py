@@ -1,8 +1,13 @@
 from __future__ import annotations
+
 import hashlib
 import time
+
 import httpx
+
 from packages.security.auth import assert_safe_url
+
+
 async def fetch_url(url: str, allow_hosts: set[str] | None = None, transport=None) -> dict:
     """Safe browsing: robots-respecting fetch with snapshot + content hash (spec #21)."""
     u = assert_safe_url(url)

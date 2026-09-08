@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 """Durable workflows (run locally; Temporal server adapter in infrastructure/)."""
 async def DocumentIngestionWorkflow(filename, raw: bytes, source_id):
     from packages.evidence.ingestion import ingest

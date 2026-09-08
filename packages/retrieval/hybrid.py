@@ -1,9 +1,12 @@
 from __future__ import annotations
+
 import math
 import re
 from collections import Counter
-from packages.embeddings.local_tfidf import cosine, TfidfEmbedder
+
+from packages.embeddings.local_tfidf import TfidfEmbedder, cosine
 from packages.reranking.hybrid import hybrid_rerank
+
 TOK = re.compile(r"[a-z0-9]+")
 def bm25(query, docs, k1=1.5, b=0.75):
     N = len(docs) or 1

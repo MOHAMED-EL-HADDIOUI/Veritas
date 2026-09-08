@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import urllib.parse
+
 from jose import jwt
+
 SECRET="veritas-dev-secret"; ALGO="HS256"
 ROLES=["OWNER","ADMIN","RESEARCHER","ANALYST","REVIEWER","VIEWER","API_CLIENT"]
 def token(user_id, tenant_id="default", role="RESEARCHER"):

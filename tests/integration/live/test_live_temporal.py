@@ -1,10 +1,14 @@
 import asyncio
 import uuid
+
 import pytest
 from temporalio import activity, workflow
 from temporalio.client import Client
 from temporalio.worker import Worker
+
 from tests.integration.live.hosts import TEMPORAL, reachable
+
+
 def _hp():
     h, _, p = TEMPORAL.replace("://", "@").rsplit(":", 1) if "://" in TEMPORAL else ("", "", TEMPORAL)
     host, _, port = TEMPORAL.rpartition(":")
@@ -23,6 +27,7 @@ class LiveWorkflow:
     @workflow.run
     async def run(self, x: str) -> str:
         from datetime import timedelta
+
         from temporalio.common import RetryPolicy
         return await workflow.execute_activity(
             flaky_activity, x, start_to_close_timeout=timedelta(seconds=20),
@@ -44,6 +49,7 @@ class FailWorkflow:
     @workflow.run
     async def run(self, x: str) -> str:
         from datetime import timedelta
+
         from temporalio.common import RetryPolicy
         return await workflow.execute_activity(
             always_fails, x, start_to_close_timeout=timedelta(seconds=10),

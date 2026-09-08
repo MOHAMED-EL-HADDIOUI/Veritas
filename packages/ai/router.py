@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import os
 import pathlib
+
 """Configurable model router (task -> tier -> model id). No hardcoded names."""
 def _cfg() -> dict:
     import yaml

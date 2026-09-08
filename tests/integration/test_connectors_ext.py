@@ -1,5 +1,8 @@
 import asyncio
+
 from packages.connectors import extended as X
+
+
 def test_graphql_echo():
     async def go():
         return await X.graphql_query("https://httpbin.org/post", "{ __typename }")

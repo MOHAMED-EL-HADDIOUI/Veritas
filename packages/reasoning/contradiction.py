@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 import re
+
 from packages.common.ids import new_id
 from packages.reasoning.nli import TOK, entailment
+
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 FIGURE = re.compile(r"\$?\d[\d,.]*\s?(?:B\b|M\b|K\b|%|billion|million|trillion)", re.IGNORECASE)
 SAME_EVENT = {"found", "establish", "born", "incorporat", "launch"}

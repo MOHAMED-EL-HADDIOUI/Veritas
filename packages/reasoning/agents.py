@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 from dataclasses import dataclass, field
+
+
 @dataclass
 class ResearchState:
     question: str; sub_questions: list[str] = field(default_factory=list)
@@ -9,11 +12,13 @@ class ResearchState:
     answer: str = ""; review_required: bool = False
     retrieval_debug: list = field(default_factory=list)
 async def run_pipeline(question: str, store, mode="BALANCED", tenant="default", as_of=None) -> ResearchState:
-    from packages.retrieval.hybrid import hybrid_search
+    from packages.confidence.engine import compute as conf_compute
+    from packages.reasoning import contradiction as C
+    from packages.reasoning import independence as I
+    from packages.reasoning import reliability as R
     from packages.reasoning.claims import extract_claims
     from packages.reasoning.nli import entailment
-    from packages.reasoning import contradiction as C, reliability as R, independence as I
-    from packages.confidence.engine import compute as conf_compute
+    from packages.retrieval.hybrid import hybrid_search
     st = ResearchState(question=question)
     st.sub_questions = [question, "What evidence corroborates this?", "What contradicts this?"]
     depth = {"FAST":3,"BALANCED":8,"DEEP":12,"FORENSIC":20}[mode]
@@ -48,7 +53,7 @@ async def run_pipeline(question: str, store, mode="BALANCED", tenant="default", 
             "the","a","an","and","or","of","in","on","at","to","by","as","for","with","from","that","this","these",
             "those","it","its","they","their","them","did","does","has","have","had","not","but","also","about",
             "into","over","after","between","through","during","each","other","more","most","such","than","then",
-            "there","all","any","can","will","just","per","an","s"}
+            "there","all","any","can","will","just","per","s"}
     def _content(text: str) -> set[str]:
         return {_stem(x) for x in _re.findall(r"[a-z0-9]+", text.lower()) if len(x) > 3 and x not in STOP}
     qcontent = _content(question)
@@ -94,7 +99,8 @@ async def run_pipeline(question: str, store, mode="BALANCED", tenant="default", 
     st.claims = [c for c in raw_claims if _shared(c) >= 1]
     if not st.claims: st.claims = raw_claims[:1] if raw_claims else []
     if not st.claims: st.claims = [{"id":"cl_q","text":question,"status":"UNCERTAIN","confidence":0.0,"evidence_count":0}]
-    from packages.reasoning.nli import NUM as _NUM, norm_num as _norm
+    from packages.reasoning.nli import NUM as _NUM
+    from packages.reasoning.nli import norm_num as _norm
     for cl in st.claims:
         scored = []
         hnums = {_norm(x) for x in _NUM.findall(cl["text"][:300])}

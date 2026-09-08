@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import asyncio
+
 """Idempotent restartable workers: ingestion, retrieval, verification, graph, indexing, notifications."""
 PROCESSED: set[str] = set()
 async def ingestion_worker():

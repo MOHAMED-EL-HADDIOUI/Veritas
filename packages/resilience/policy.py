@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import asyncio
 import random
 import time
+
 """Timeouts, retries w/ exponential backoff+jitter, circuit breakers, bulkheads, DLQ, idempotency, correlation IDs."""
 SAFE_RETRY = {"GET": True, "PUT": True, "DELETE": False, "POST": False}  # POST needs idempotency key
 class CircuitOpen(Exception): pass

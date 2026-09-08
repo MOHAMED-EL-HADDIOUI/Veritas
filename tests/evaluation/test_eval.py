@@ -1,6 +1,8 @@
 from packages.confidence.engine import brier, ece
-from packages.retrieval.hybrid import hybrid_search
 from packages.evidence.store import EvidenceStore
+from packages.retrieval.hybrid import hybrid_search
+
+
 def test_metrics(): assert brier([1,0],[.9,.1]) < 0.1 and 0 <= ece([1,0],[.9,.1]) <= 1
 def test_recall():
     s = EvidenceStore(); s.add_source({"id":"s","authority_score":.5,"freshness_score":.5})

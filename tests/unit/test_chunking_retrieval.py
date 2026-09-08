@@ -1,6 +1,8 @@
 from packages.evidence.chunking import STRATEGIES
-from packages.retrieval.hybrid import hybrid_search
 from packages.evidence.store import EvidenceStore
+from packages.retrieval.hybrid import hybrid_search
+
+
 def test_strategies():
     t = "Hello world. " * 100
     for k, f in STRATEGIES.items():

@@ -1,14 +1,15 @@
 import asyncio
+import itertools
 import json
 import pathlib
-from apps.api.service import ingest_text, ask
+
 from apps.api import db
+from apps.api.service import ask, ingest_text
 from packages.evidence.store import STORE
 from packages.graph import evidence_graph as G
 from packages.observability.cost import SEMCACHE
 from packages.provenance import runs as RUNHIST
 from packages.reasoning.contradiction import classify
-import itertools
 
 CORPUS = json.loads(pathlib.Path("tests/fixtures/golden/corpus.json").read_text())
 DECISIONS = {"ANSWER", "ANSWER_WITH_CAVEATS", "PARTIAL_ANSWER", "UNCERTAIN", "HUMAN_REVIEW_REQUIRED", "REFUSE_UNSUPPORTED"}

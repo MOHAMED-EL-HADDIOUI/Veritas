@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import re
-from typing import Callable
+from collections.abc import Callable
+
 SENT = re.compile(r"(?<=[.!?])\s+")
 def fixed_token(text, size=200):
     toks = text.split(); return [" ".join(toks[i:i+size]) for i in range(0, len(toks), size)] or [text]

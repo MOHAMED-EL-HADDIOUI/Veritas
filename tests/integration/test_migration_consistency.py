@@ -1,12 +1,13 @@
 import pathlib
 import re
+
 from apps.api import db
 
 
 def _sql_tables():
     sql = pathlib.Path("infrastructure/postgres/migrations/001_init.sql").read_text()
     tables = {}
-    for m in re.finditer(r"CREATE TABLE IF NOT EXISTS (\w+)\((.*?)\);", sql, re.S):
+    for m in re.finditer(r"CREATE TABLE IF NOT EXISTS (\w+)\((.*?)\);", sql, re.DOTALL):
         cols = {}
         for cm in re.finditer(r"(\w+)\s+(TEXT|INT|FLOAT|TIMESTAMPTZ|SERIAL|JSONB)", m.group(2)):
             cols[cm.group(1)] = cm.group(2)

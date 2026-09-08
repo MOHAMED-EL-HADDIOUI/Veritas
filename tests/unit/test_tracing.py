@@ -1,5 +1,5 @@
 def test_span_tree():
-    from packages.observability.tracing import span, add_inmemory_exporter
+    from packages.observability.tracing import add_inmemory_exporter, span
     exp = add_inmemory_exporter()
     exp.clear()
     with span("research", {"q": "x"}):

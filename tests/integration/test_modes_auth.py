@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
+
 from apps.api.main import app
+
 c = TestClient(app)
 def test_auth_flow():
     assert c.post("/v1/auth/register", json={"user_id":"u1","password":"pw123456"}).status_code == 200
@@ -13,10 +15,12 @@ def test_db_evidence_mode():
     assert bad.status_code in (400, 422, 500)
 def test_provider_router_fallback():
     import asyncio
+
     from packages.llm.router import provider_for
     out = asyncio.run(provider_for("synthesis").generate("hello"))
     assert isinstance(out, str) and len(out) > 0
 def test_workers_idempotent():
     import asyncio
+
     from apps.api.workers import main as wmain
     asyncio.run(wmain()); asyncio.run(wmain())

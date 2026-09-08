@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import re
+
 NUM = re.compile(r"\$?\d[\d,.]*\s?[BMKbmk%]?")
 TOK = re.compile(r"[a-z0-9]+")
 def norm_num(x: str) -> str: return re.sub(r"[$,\s]", "", x).lower()

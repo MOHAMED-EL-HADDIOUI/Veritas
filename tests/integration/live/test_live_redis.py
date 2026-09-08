@@ -1,7 +1,10 @@
 import time
+
 import pytest
 import redis
+
 from tests.integration.live.hosts import REDIS, reachable
+
 pytestmark = pytest.mark.skipif(not reachable(REDIS["host"], REDIS["port"]), reason="no live redis")
 def r(): return redis.Redis(**REDIS, socket_timeout=10, decode_responses=True)
 def test_set_get_expiry_invalidation():

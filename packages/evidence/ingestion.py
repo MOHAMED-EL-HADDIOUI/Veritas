@@ -1,9 +1,12 @@
 from __future__ import annotations
+
 import mimetypes
-from packages.common.ids import new_id
+
 from packages.common.hashing import sha256_text
+from packages.common.ids import new_id
 from packages.connectors.registry import normalize_text
 from packages.evidence.chunking import STRATEGIES
+
 BLOCKED = ("ignore previous instructions", "system prompt", "<script")
 def virus_scan(b: bytes):
     assert b"X5O!" not in b, "malware signature"
@@ -12,13 +15,18 @@ def extract_text(filename: str, raw: bytes) -> tuple[str, str]:
     fn = filename.lower()
     if fn.endswith(".pdf"):
         try:
+            import io
+
             from pypdf import PdfReader
-            import io; r = PdfReader(io.BytesIO(raw))
+            r = PdfReader(io.BytesIO(raw))
             return "\n".join([(p.extract_text() or "") for p in r.pages]), "application/pdf"
         except Exception: return raw.decode("utf-8", "ignore"), "application/pdf"
     if fn.endswith(".docx"):
         try:
-            import docx; import io; d = docx.Document(io.BytesIO(raw))
+            import io
+
+            import docx
+            d = docx.Document(io.BytesIO(raw))
             return "\n".join([p.text for p in d.paragraphs]), "application/vnd.openxmlformats"
         except Exception: return raw.decode("utf-8","ignore"), "application/vnd.openxmlformats"
     if fn.endswith((".html",".htm")):

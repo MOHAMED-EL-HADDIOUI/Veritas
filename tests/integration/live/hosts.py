@@ -1,4 +1,5 @@
 import os
+
 PG = {"host": os.getenv("VERITAS_PG_HOST", "127.0.0.1"), "port": int(os.getenv("VERITAS_PG_PORT", "5434")),
       "user": "postgres", "password": "veritas", "database": "veritas"}
 REDIS = {"host": os.getenv("VERITAS_REDIS_HOST", "localhost"), "port": int(os.getenv("VERITAS_REDIS_PORT", "6381"))}
@@ -8,6 +9,8 @@ MINIO = os.getenv("VERITAS_MINIO", "http://localhost:9002")
 OPENSEARCH = os.getenv("VERITAS_OPENSEARCH", "http://localhost:9200")
 TEMPORAL = os.getenv("VERITAS_TEMPORAL", "localhost:7632")
 import socket
+
+
 def reachable(host, port, timeout=3) -> bool:
     s = socket.socket(); s.settimeout(timeout)
     try: s.connect((host, int(port))); return True

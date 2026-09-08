@@ -1,6 +1,9 @@
 from __future__ import annotations
-from pydantic import BaseModel
+
 from typing import Literal
+
+from pydantic import BaseModel
+
 ClaimStatus = Literal["SUPPORTED","PARTIALLY_SUPPORTED","UNSUPPORTED","CONTRADICTED","UNCERTAIN","REQUIRES_REVIEW"]
 Decision = Literal["ANSWER","ANSWER_WITH_CAVEATS","PARTIAL_ANSWER","UNCERTAIN","HUMAN_REVIEW_REQUIRED","REFUSE_UNSUPPORTED"]
 class Source(BaseModel):

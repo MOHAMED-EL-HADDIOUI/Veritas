@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 """Temporal client when TEMPORAL_HOST set, else direct local execution of workflows."""
 from packages.adapters import settings as S
+
+
 async def run_workflow(name: str, *args, **kwargs):
     if S.TEMPORAL_HOST:
         try:

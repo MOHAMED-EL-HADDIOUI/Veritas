@@ -1,11 +1,14 @@
 from __future__ import annotations
+
 """Distributed tracing: API -> workflow -> retrieval -> DB -> graph -> LLM -> verification.
 OTLP exporter when OTEL_EXPORTER_OTLP_ENDPOINT set, else in-memory/no-op. No collector required for tests."""
 from contextlib import contextmanager
+
 try:
     from opentelemetry import trace as _trace
     from opentelemetry.sdk.trace import TracerProvider as _Provider
-    from opentelemetry.sdk.trace.export import SimpleSpanProcessor as _Proc, ConsoleSpanExporter as _Console
+    from opentelemetry.sdk.trace.export import ConsoleSpanExporter as _Console
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor as _Proc
     _PROVIDER = _Provider()
     import os as _os
     if _os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", ""):

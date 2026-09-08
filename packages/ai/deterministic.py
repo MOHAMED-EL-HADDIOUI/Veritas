@@ -1,12 +1,16 @@
 from __future__ import annotations
+
 import hashlib
 import time
+
 """Deterministic mock AI: same interfaces as real providers, zero downloads.
 Default for dev/CI/E2E/demo/offline (VERITAS_AI_MODE=mock)."""
 from packages.embeddings.local_tfidf import TfidfEmbedder
-from packages.reasoning.nli import entailment as local_nli
 from packages.reasoning import contradiction as C
 from packages.reasoning.claims import extract_claims
+from packages.reasoning.nli import entailment as local_nli
+
+
 class DeterministicLLM:
     mode = "mock"
     async def generate(self, prompt: str, **kw) -> str:

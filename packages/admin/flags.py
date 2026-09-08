@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import os
+
 DEFAULTS = {"ENABLE_GRAPH": True, "ENABLE_WEB_RESEARCH": True, "ENABLE_LOCAL_MODELS": True,
             "ENABLE_DEEP_RESEARCH": True, "ENABLE_HUMAN_REVIEW": True, "ENABLE_SEMANTIC_CACHE": True}
 OVER: dict[str, bool] = {}

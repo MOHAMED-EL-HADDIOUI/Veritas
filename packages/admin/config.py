@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from typing import Any
+
 """Versioned runtime configuration (providers, weights, budgets, limits, retention, flags)."""
 STORE: dict[str, Any] = {"version": 1, "history": [], "values": {
     "trust_weights": {"authority": 0.25, "accuracy": 0.20, "recency": 0.15, "primary": 0.15, "independence": 0.10, "methodology": 0.10, "citation": 0.05},

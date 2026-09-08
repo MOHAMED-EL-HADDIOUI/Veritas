@@ -1,7 +1,13 @@
 from __future__ import annotations
+
 """Deterministic golden corpus: 10 sources / 20 docs. Writes tests/fixtures/golden/corpus.json."""
-import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+import json
+
 FACTS_2025 = [
  "Helios reported revenue of $8.4B for fiscal year 2025 in its audited annual report.",
  "The annual report places the results in section Results on page 22 with full segment tables.",
@@ -90,7 +96,7 @@ def main():
             docs.append({"filename": f"{kind}_{v}.txt", "title": kind, "stype": stype,
                          "published_at": f"{pub}T00:00:00+00:00", "text": doc_text(kind, v)})
     out = {"sources": SOURCES, "docs": docs, "questions": QUESTIONS}
-    p = pathlib.Path("tests/fixtures/golden/corpus.json"); p.parent.mkdir(parents=True, exist_ok=True)
+    p = pathlib.Path(__file__).resolve().parents[1] / "tests/fixtures/golden/corpus.json"; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out))
     print(f"wrote {len(docs)} docs")
 if __name__ == "__main__": main()

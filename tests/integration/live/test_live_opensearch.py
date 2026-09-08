@@ -1,7 +1,11 @@
 import asyncio
-import pytest
+
 import httpx
+import pytest
+
 from tests.integration.live.hosts import OPENSEARCH, reachable
+
+
 def _hp():
     rest = OPENSEARCH.split("://", 1)[-1]
     h, _, p = rest.rpartition(":")

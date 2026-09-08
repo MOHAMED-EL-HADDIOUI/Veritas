@@ -1,7 +1,9 @@
 import asyncio
+
 import httpx
-from packages.connectors import web as W
+
 from packages.connectors import extended as X
+from packages.connectors import web as W
 
 RSS = b"""<?xml version="1.0"?><rss><channel><item><title>T1</title><link>https://x/1</link><pubDate>Mon</pubDate></item></channel></rss>"""
 ARXIV = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Paper T</title><id>https://arxiv/1</id><summary>Sum</summary></entry></feed>"""
@@ -68,8 +70,8 @@ def test_notion_slack_mocked():
     assert asyncio.run(X.slack_history("C1", token="t", transport=T)) == [{"text": "hi"}]
 
 def test_cache_redis_fallback(monkeypatch):
-    from packages.adapters.cache import Cache
     import packages.adapters.settings as S
+    from packages.adapters.cache import Cache
     monkeypatch.setattr(S, "REDIS_URL", "redis://localhost:6379/0")
     c = Cache()
     assert c.backend == "redis"

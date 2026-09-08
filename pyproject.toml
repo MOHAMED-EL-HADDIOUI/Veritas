@@ -8,6 +8,10 @@ exclude_lines=["pragma: no cover", "if S\\.", "except ImportError"]
 [tool.ruff]
 line-length=110
 [tool.ruff.lint]
+# Explicit stable rule set: deterministic CI across ruff releases.
+# E4/E7/E9/F = errors; I = import sorting. Newer opinionated families
+# (BLE/S/SIM/RUF/B) are intentionally not enabled for this codebase.
+select=["E4", "E7", "E9", "F", "I"]
 # Intentional project style (documented, not hidden failures):
 # - E701/E702: compact single-purpose modules use one-line suites
 # - E402: lazy function-level imports avoid circulars + heavy optional deps + startup cost

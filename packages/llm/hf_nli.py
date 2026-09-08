@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+
 class HuggingFaceNLI:
     """Optional hosted NLI (cross-encoder). Falls back to local heuristic when unavailable."""
     def __init__(self, model="cross-encoder/nli-deberta-v3-small"):

@@ -1,8 +1,19 @@
 import asyncio
+
 import pytest
-from packages.resilience.policy import with_retry, Breaker, CircuitOpen, dead_letter, DLQ, idempotent
-from packages.observability.budgets import charge, report, SPEND, LIMITS
-from packages.resilience.policy import BudgetExceeded
+
+from packages.observability.budgets import LIMITS, SPEND, charge, report
+from packages.resilience.policy import (
+    DLQ,
+    Breaker,
+    BudgetExceeded,
+    CircuitOpen,
+    dead_letter,
+    idempotent,
+    with_retry,
+)
+
+
 def test_retry_then_success():
     calls = []
     async def flaky():

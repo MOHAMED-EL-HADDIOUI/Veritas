@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 """AI cost governance: per tenant/project/user/model with soft/hard limits + alerts."""
 from packages.resilience.policy import BudgetExceeded
+
 SPEND: dict[tuple, float] = {}
 ALERTS: list[dict] = []
 LEDGER: list[dict] = []

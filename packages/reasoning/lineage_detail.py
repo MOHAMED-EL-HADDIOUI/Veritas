@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import hashlib
 import re
+
 TOK = re.compile(r"[a-z0-9]+")
 def cluster(evidences: list[dict]) -> list[dict]:
     """Assign lineage_cluster_id, parent_source_id, derived_from, similarity."""

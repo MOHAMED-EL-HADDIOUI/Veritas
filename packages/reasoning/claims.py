@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 import re
+
 from packages.common.ids import new_id
+
 SENT = re.compile(r"(?<=[.!?])\s+")
 def extract_claims(answer_text: str, question_id="") -> list[dict]:
     out = []

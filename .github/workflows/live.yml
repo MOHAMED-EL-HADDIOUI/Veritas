@@ -1,12 +1,20 @@
 name: live-e2e
 on: [workflow_dispatch]
+env:
+  PYTHONPATH: ${{ github.workspace }}
+  VERITAS_AI_MODE: mock
 jobs:
   live:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose -f docker-compose.live.yml up -d postgres redis neo4j minio kafka
-      - run: sleep 30 && docker compose -f docker-compose.live.yml ps
+      - run: docker compose -f docker-compose.live.yml up -d postgres redis neo4j minio kafka opensearch temporal
+      - run: |
+          for i in $(seq 1 30); do
+            docker compose -f docker-compose.live.yml ps --format '{{.Name}} {{.Health}}' | grep -v -E "healthy|running" || break
+            sleep 10
+          done
+          docker compose -f docker-compose.live.yml ps
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -r apps/api/requirements.txt

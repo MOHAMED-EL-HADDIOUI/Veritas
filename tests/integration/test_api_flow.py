@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
+
 from apps.api.main import app
+
 c = TestClient(app)
 def test_flow():
     r = c.post("/v1/ingestion/jobs", json={"filename":"a.txt","content":"Company X revenue was $4.2B in 2025. Audited annual report page 14.","source_title":"Annual Report"})

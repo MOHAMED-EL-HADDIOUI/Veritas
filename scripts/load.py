@@ -1,10 +1,18 @@
 from __future__ import annotations
+
 """Load test (no GPU, deterministic AI): N concurrent users, p50/p95/throughput/errors."""
-import asyncio
+import pathlib
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+import asyncio
 import time
+
+
 async def main(n=10, q="What was the revenue of Company X in 2025?"):
     from fastapi.testclient import TestClient
+
     from apps.api.main import app
     c = TestClient(app)
     c.post("/v1/ingestion/jobs", json={"filename": "load.txt", "content": "Company X revenue was $4.2B in 2025. Audited. " * 5})

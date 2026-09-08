@@ -1,8 +1,11 @@
 from __future__ import annotations
+
 import asyncio
 import os
 from typing import Any
+
 import httpx
+
 RETRIES = 3
 async def _get(url, headers=None, params=None, timeout=20, transport=None):
     last = None
@@ -43,8 +46,8 @@ async def slack_history(channel: str, token: str = "", limit=50, transport=None)
                    headers={"Authorization": f"Bearer {tok}"}, params={"channel": channel, "limit": limit}, transport=transport)
     return r.json().get("messages", [])
 def email_fetch(host: str, user: str, password: str, mailbox="INBOX", limit=20) -> list[dict]:
-    import imaplib
     import email as E
+    import imaplib
     m = imaplib.IMAP4_SSL(host); m.login(user, password); m.select(mailbox)
     _, ids = m.search(None, "ALL")
     out: list[dict] = []
@@ -66,7 +69,8 @@ async def sql_read(db_url: str, query: str, limit=100) -> list[dict]:
     with eng.connect() as cx:
         return [dict(r._mapping) for r in cx.execute(text(query)).fetchmany(limit)]
 async def mongo_read(uri: str, db: str, coll: str, filt: dict | None = None, limit=100) -> list[dict]:
-    try: from pymongo import MongoClient
+    try:
+        from pymongo import MongoClient
     except ImportError: raise RuntimeError("pymongo not installed")
     cur: Any = MongoClient(uri, serverSelectionTimeoutMS=3000)[db][coll].find(filt or {}).limit(limit)
     return [{**{k: v for k, v in d.items() if k != "_id"}, "_id": str(d.get("_id", ""))} for d in cur]

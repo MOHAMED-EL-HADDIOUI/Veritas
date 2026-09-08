@@ -1,5 +1,8 @@
 from __future__ import annotations
+
 from packages.embeddings.local_tfidf import cosine
+
+
 def cross_encoder_scores(query: str, docs: list[str], qvec, dvecs) -> list[float]:
     return [cosine(qvec, d) for d in dvecs]
 def llm_rerank_scores(query: str, docs: list[str]) -> list[float]:

@@ -1,9 +1,12 @@
 from __future__ import annotations
-from sqlalchemy import create_engine, Column, String, Text, Float, Integer, DateTime, JSON
-from sqlalchemy.orm import declarative_base, sessionmaker
+
 import datetime
 import os
 from typing import Any
+
+from sqlalchemy import JSON, Column, DateTime, Float, Integer, String, Text, create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
 URL = os.getenv("DATABASE_URL", "sqlite:///./veritas.db")
 engine = create_engine(URL, future=True)
 Session = sessionmaker(bind=engine, future=True)

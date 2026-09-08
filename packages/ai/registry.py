@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import os
 from typing import Any
+
 """Model registry: no hardcoded model names in business logic. YAML-configured."""
 MODELS: list[dict[str, Any]] = [
     {"id": "local-deterministic", "provider": "deterministic", "mode": "mock", "capability": "extraction,verification", "context": 8192, "price_in": 0.0, "price_out": 0.0},

@@ -1,8 +1,11 @@
 import asyncio
 import pathlib
-from apps.api.service import ingest_text, ask
+
+from apps.api.service import ask, ingest_text
 from packages.evidence.store import STORE
 from packages.observability.cost import SEMCACHE
+
+
 def test_backup_destroy_restore_integrity(tmp_path, monkeypatch):
     async def go():
         STORE.reset(); SEMCACHE.reset()

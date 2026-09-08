@@ -1,7 +1,10 @@
 import pytest
-from packages.verification.guard import require_evidence, UnsupportedClaimBlocked
+
 from packages.confidence.engine import compute
 from packages.reasoning.contradiction import classify
+from packages.verification.guard import UnsupportedClaimBlocked, require_evidence
+
+
 def test_unsupported_blocked():
     with pytest.raises(UnsupportedClaimBlocked): require_evidence({"id":"c","evidence_count":0})
     require_evidence({"id":"c","evidence_count":1})

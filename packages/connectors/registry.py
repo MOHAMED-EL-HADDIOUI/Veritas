@@ -1,9 +1,11 @@
 from __future__ import annotations
+
 import csv
+import hashlib
 import io
 import json
 import re
-import hashlib
+
 CONNECTORS = ["PDF","DOCX","PPTX","XLSX","HTML","Web","RSS","Arxiv","Crossref","PubMed","GitHub","REST_API","GraphQL_API","PostgreSQL","MySQL","MongoDB","S3","GoogleDrive","Notion","Slack","Email","CSV","JSON","XML"]
 def content_hash(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()

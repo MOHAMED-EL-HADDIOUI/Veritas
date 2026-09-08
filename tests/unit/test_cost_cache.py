@@ -1,4 +1,6 @@
-from packages.observability.cost import log_usage, SemanticCache, USAGE
+from packages.observability.cost import USAGE, SemanticCache, log_usage
+
+
 def test_cost_local_free():
     r = log_usage("local", "hi", "hello world")
     assert r["cost_usd"] == 0.0 and USAGE["calls"] >= 1

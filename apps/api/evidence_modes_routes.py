@@ -1,10 +1,13 @@
 from __future__ import annotations
+
 from fastapi import APIRouter, Header
 from pydantic import BaseModel
-from packages.evidence import db_api_modes as M
-from packages.connectors import web as W
-from packages.security.auth import decode
+
 from apps.api.service import ingest_text
+from packages.connectors import web as W
+from packages.evidence import db_api_modes as M
+from packages.security.auth import decode
+
 router = APIRouter()
 class DBIn(BaseModel): db_url: str = "sqlite:///./veritas.db"; query: str = "SELECT 1"
 class APIIn(BaseModel): url: str; params: dict = {}
