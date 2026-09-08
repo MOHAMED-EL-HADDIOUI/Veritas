@@ -1,0 +1,1 @@
+export default function S(){return(<main className='p-6'><h1 className='text-xl font-bold'>Source Explorer</h1><p>Reliability: authority, accuracy, recency, independence. POST /v1/sources.</p></main>)}

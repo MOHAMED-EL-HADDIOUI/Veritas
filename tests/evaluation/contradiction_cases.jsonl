@@ -1,0 +1,8 @@
+{"a": "Helios revenue was $8.4B in 2025.", "b": "Helios revenue was $7.9B in 2025.", "label": "TRUE_CONTRADICTION"}
+{"a": "Helios revenue was $8.4B in 2025.", "b": "Helios revenue was $7.1B in 2024.", "label": "TEMPORAL_DIFFERENCE"}
+{"a": "Global revenue was $8.4B in 2025.", "b": "European revenue was $2.1B in 2025.", "label": "SCOPE_DIFFERENCE"}
+{"a": "Helios was founded in 1998 in Berlin.", "b": "Helios was founded in 2005 in Berlin.", "label": "TRUE_CONTRADICTION"}
+{"a": "The margin was 21 percent in 2025.", "b": "The margin was about one fifth in 2025.", "label": "APPARENT_CONTRADICTION"}
+{"a": "Revenue was $8.4B in 2025.", "b": "Revenue was $8.4B in 2025 according to the filing.", "label": "APPARENT_CONTRADICTION"}
+{"a": "Helios employed 12000 people in 2025.", "b": "Helios employed 10500 people in 2024.", "label": "TEMPORAL_DIFFERENCE"}
+{"a": "The CEO said growth was strong.", "b": "Quarterly losses widened considerably.", "label": "UNRESOLVED_CONFLICT"}

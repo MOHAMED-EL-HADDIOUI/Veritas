@@ -1,0 +1,1 @@
+{"title": "Veritas", "panels": [{"title": "latency", "expr": "histogram_quantile(0.95, veritas_latency_s)"}, {"title": "requests", "expr": "veritas_requests_total"}, {"title": "reviews", "expr": "review_queue_depth"}, {"title": "cost", "expr": "veritas_cost_usd"}]}

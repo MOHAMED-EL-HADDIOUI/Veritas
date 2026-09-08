@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE IF NOT EXISTS sources(id TEXT PRIMARY KEY, tenant_id TEXT, type TEXT DEFAULT 'document', uri TEXT DEFAULT '', title TEXT, data JSONB);
+CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, tenant_id TEXT DEFAULT 'default', source_id TEXT, content_hash TEXT, text TEXT, version INT DEFAULT 1);
+CREATE INDEX IF NOT EXISTS ix_doc_source ON documents(source_id);
+CREATE INDEX IF NOT EXISTS ix_doc_hash ON documents(content_hash);
+CREATE INDEX IF NOT EXISTS ix_sources_tenant ON sources(tenant_id);
+CREATE TABLE IF NOT EXISTS claims(id TEXT PRIMARY KEY, tenant_id TEXT DEFAULT 'default', text TEXT, status TEXT, confidence FLOAT);
+CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY, tenant_id TEXT DEFAULT 'default', claim_id TEXT, source_id TEXT, document_id TEXT, quote TEXT, weight FLOAT);
+CREATE TABLE IF NOT EXISTS review_tasks(id TEXT PRIMARY KEY, tenant_id TEXT DEFAULT 'default', question TEXT, status TEXT, payload JSONB DEFAULT '{}');
+CREATE TABLE IF NOT EXISTS audit_logs(id SERIAL PRIMARY KEY, tenant_id TEXT DEFAULT 'default', what TEXT, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS answers(id TEXT PRIMARY KEY, tenant_id TEXT DEFAULT 'default', question TEXT, decision TEXT, confidence FLOAT, latency_ms FLOAT, cost_usd FLOAT, model TEXT, payload JSONB DEFAULT '{}', created_at TIMESTAMPTZ DEFAULT now());

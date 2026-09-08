@@ -1,0 +1,2 @@
+# Evidence
+Immutable objects: evidence_id, source/document/chunk ids, version, quote, location{page,section,paragraph}, retrieved_at, url, content_hash, relevance/entailment/reliability scores. New source version -> new evidence. RULE: no evidence object -> no citation.

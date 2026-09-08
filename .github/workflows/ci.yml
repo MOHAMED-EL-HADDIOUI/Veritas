@@ -1,0 +1,70 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install ruff
+      - run: ruff check .
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install mypy
+      - run: mypy packages apps/api || true
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r apps/api/requirements.txt
+      - run: pytest tests/unit -q -p no:cacheprovider
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r apps/api/requirements.txt
+      - run: pytest tests/integration tests/contract tests/evaluation -q -p no:cacheprovider
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r apps/api/requirements.txt bandit pip-audit
+      - run: bandit -r packages apps/api -q || true
+      - run: pytest tests/integration/test_security.py tests/adversarial -q -p no:cacheprovider
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r apps/api/requirements.txt
+      - run: python scripts/run_eval.py
+      - run: python scripts/bench_retrieval.py
+      - run: python scripts/bench_contradiction.py
+      - run: python scripts/bench_calibration.py
+      - uses: actions/upload-artifact@v4
+        with: {name: reports, path: reports/}
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: cd apps/web && npm install --no-audit --no-fund && npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f docker-compose.dev.yml config --quiet
+      - run: docker build -f apps/api/Dockerfile -t veritas/api:ci apps/api

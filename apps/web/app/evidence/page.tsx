@@ -1,0 +1,1 @@
+export default function E(){return(<main className='p-6'><h1 className='text-xl font-bold'>Evidence Explorer</h1><p>Immutable evidence with quote, location, content_hash. Try GET /v1/evidence/{'{id}'}.</p></main>)}

@@ -1,0 +1,1 @@
+{"settings":{"index":{"number_of_shards":1}},"mappings":{"properties":{"text":{"type":"text"},"tenant_id":{"type":"keyword"},"source_id":{"type":"keyword"}}}}

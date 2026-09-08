@@ -1,0 +1,1 @@
+export default function C(){return(<main className='p-6'><h1 className='text-xl font-bold'>Contradiction Center</h1><p>TRUE vs APPARENT vs TEMPORAL vs SCOPE differences. Query /v1/research and inspect `contradictions`.</p></main>)}

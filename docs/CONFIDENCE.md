@@ -1,0 +1,2 @@
+# Confidence
+Deterministic: evidence_strength x source_quality x entailment x independence x recency x coverage x contradiction_penalty. Calibration: Brier, ECE, reliability diagrams, P/R, F1, AUROC/AUPRC.

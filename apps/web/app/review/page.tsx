@@ -1,0 +1,1 @@
+"use client";import {useEffect,useState} from "react";export default function R(){const[t,setT]=useState<any[]>([]);useEffect(()=>{fetch("http://localhost:8000/v1/review/tasks").then(r=>r.json()).then(setT);},[]);return(<main className='p-6'>Review Queue{t.map(x=>(<div key={x.id}>{x.question} [{x.status}]</div>))}</main>)}

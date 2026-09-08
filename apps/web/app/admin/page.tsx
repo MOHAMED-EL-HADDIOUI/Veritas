@@ -1,0 +1,1 @@
+export default function A(){return(<main className='p-6'><h1 className='text-xl font-bold'>Administration</h1><p>Metrics /v1/metrics, audit /v1/audit, review queue /v1/review/tasks, latency, cost, model usage.</p></main>)}

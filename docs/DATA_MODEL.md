@@ -1,0 +1,2 @@
+# Data model
+Postgres tables: users, organizations, projects, sources, documents, document_versions, claims, evidence, citations, verification_runs, confidence_scores, review_tasks, audit_logs. ULID-ish ids. Migrations in infrastructure/postgres/migrations.

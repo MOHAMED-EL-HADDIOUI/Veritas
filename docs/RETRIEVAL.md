@@ -1,0 +1,2 @@
+# Retrieval
+Query understanding -> expansion -> entities -> filters -> BM25 + dense -> graph traversal -> RRF fusion -> hybrid rerank -> validation. Strategies: dense/sparse/hybrid/multi-query/graph/parent-doc/neighbor-expansion/citation/temporal/entity.

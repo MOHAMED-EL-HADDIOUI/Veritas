@@ -1,0 +1,19 @@
+task_routing:
+  extraction: small
+  retrieval: none
+  verification: medium
+  synthesis: large
+  contradiction: large
+tiers:
+  small: local-deterministic
+  medium: local-deterministic
+  large: local-deterministic
+# Override per environment (remote models need API keys, never commit them).
+# tiers_remote:
+#   small: openai-gpt-4o-mini
+#   medium: openai-gpt-4o-mini
+#   large: openai-gpt-4o
+budgets:
+  default_monthly_usd: 25.0
+  alert_threshold: 0.8
+  hard_limit_usd: 50.0

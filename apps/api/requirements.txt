@@ -1,0 +1,32 @@
+fastapi>=0.115
+uvicorn[standard]
+pydantic>=2.7
+sqlalchemy>=2.0
+httpx
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+pypdf
+python-docx
+beautifulsoup4
+lxml
+numpy
+scikit-learn
+networkx
+pytest
+pytest-asyncio
+opentelemetry-api
+opentelemetry-sdk
+prometheus-client
+pyyaml
+pg8000
+redis
+boto3
+neo4j
+aiokafka
+temporalio
+pytest-cov
+# optional heavy/local-model paths (never required to boot):
+# transformers
+# pymongo
+# pytesseract pillow

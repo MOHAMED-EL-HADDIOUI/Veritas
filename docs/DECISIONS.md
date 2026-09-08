@@ -1,0 +1,17 @@
+# Decisions
+- Coverage policy: verification/reasoning/confidence 100%; total 90% (109 tests). Ruff clean (E701/E702/E402 documented style); mypy clean on all 90 source files. Dead code deleted, not excluded (idempotency_mw superseded by idempotency_dec).
+- Tracing: OTel SDK spans research→verification→synthesis→persistence (+retrieval-debug independence payload); OTLP exporter only when endpoint configured, in-memory exporter under test.
+- DB perf (measured EXPLAIN on live pg): 3/4 hot queries indexed; added ix_sources_tenant (tenant-isolation hot path) to 001 + live.
+- Budgets: daily/weekly/monthly rollups via LEDGER; queue_depth + dlq_depth on /v1/system/usage; eval dashboard renders real spend SVG.
+- CI parity executed locally (ruff, mypy, unit, integration, security, evaluation+reports, web build, compose config, api image build); workflow files YAML-valid. Workflows themselves run on a git remote, which this box has none of.
+- Container acceptance (measured over HTTP against veritas/api + live pg): /live, /ready=true, ingest 200, ask 200 with citation. Live runs exposed migration type drift (TEXT vs JSONB → sqlalchemy.JSON + 002 + type-level consistency test) and cache-key scoping (tenant/mode/as_of).
+- Live verification ledger (measured, host unless noted): postgres 3/3, neo4j 1/1, redis 3/3, minio 1/1, opensearch 1/1, temporal 2/2, kafka 2/2 in-network (host path skips: Windows DNS cannot resolve in-network hostname; code path identical).
+- Live stack found real bugs offline tests missed: migration/model drift (documents.tenant_id, sources.type/uri → 002_upgrade.sql + consistency test), Dockerfile build context (packages/ missing), SQLAlchemy settling on psycopg2 (→ pg8000 URL), Kafka advertised listeners, Temporal DB=postgres12.
+- Fallbacks are explicit and logged, never silent (VERITAS_ALLOW_FALLBACK, backend attribute flips visible in tests).
+- Deterministic embeddings use md5 (Python hash() is per-process salted — was causing cross-run nondeterminism).
+- Environment notes: host runs sentinel/atlas/chronos stacks on 5432/6379/9000/9092/7233; live compose remaps to 5434/6381/9002-3/9094/7234. Host postgres squats on 5433 (French locale) — do not use.
+- Local-first implementations behind provider protocols (LLM/Embedding/Reranker/NLI/OCR/Vision/Speech) so prod infra swaps without logic changes.
+- Multiplicative confidence (penalizes single weak link) over LLM self-scores.
+- RRF+hybrid rerank over vector-only (spec: never vector-only).
+- networkx fallback mirrors Neo4j relations for offline dev.
+- In-memory Kafka bus with same topic/versioned schema for local; exactly-once only where Kafka-to-Kafka, outbox elsewhere.

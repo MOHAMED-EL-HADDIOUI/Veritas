@@ -1,0 +1,1 @@
+"use client";import {useEffect,useState} from "react";export default function U(){const[d,setD]=useState<any>(null);useEffect(()=>{fetch("http://localhost:8000/v1/system/usage").then(r=>r.json()).then(setD).catch(()=>{});},[]);return(<main className='p-6'><h1 className='text-xl font-bold'>Usage & Cost</h1><pre className='text-sm'>{JSON.stringify(d,null,1)}</pre></main>);}

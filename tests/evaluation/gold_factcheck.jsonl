@@ -1,0 +1,2 @@
+{"question": "What was the revenue of Company X in 2025?", "expected_contains": "$4.2B", "min_confidence": 0.35}
+{"question": "Did X directly cause Y?", "expected_decision": "REFUSE_UNSUPPORTED"}

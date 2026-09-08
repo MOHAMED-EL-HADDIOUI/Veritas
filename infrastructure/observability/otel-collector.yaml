@@ -1,0 +1,2 @@
+receivers: {otlp: {protocols: {grpc: {}, http: {}}}}
+service: {pipelines: {traces: {receivers: [otlp], exporters: [logging]}}}

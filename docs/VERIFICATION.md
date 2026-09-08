@@ -1,0 +1,2 @@
+# Verification
+Answer -> claim extract -> normalize -> retrieve -> entail -> contradiction scan -> reliability -> coverage -> calibration -> safety -> decision {ANSWER, ANSWER_WITH_CAVEATS, PARTIAL_ANSWER, UNCERTAIN, HUMAN_REVIEW_REQUIRED, REFUSE_UNSUPPORTED}. Final Auditor: 9 checks, fail -> UNCERTAIN/HUMAN_REVIEW_REQUIRED.

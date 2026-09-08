@@ -1,0 +1,17 @@
+source.created
+source.updated
+source.deleted
+document.ingested
+document.parsed
+document.chunked
+document.embedded
+retrieval.requested
+retrieval.completed
+claim.extracted
+claim.verified
+contradiction.detected
+answer.generated
+answer.verified
+review.created
+review.completed
+# idempotent consumers, DLQ *.dlq, retry *.retry, correlation-id + event_version enforced

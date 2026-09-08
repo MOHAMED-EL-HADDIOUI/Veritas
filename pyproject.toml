@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths=["tests"]
+[tool.coverage.run]
+source=["packages", "apps"]
+omit=["*/tests/*"]
+[tool.coverage.report]
+exclude_lines=["pragma: no cover", "if S\\.", "except ImportError"]
+[tool.ruff]
+line-length=110
+[tool.ruff.lint]
+# Intentional project style (documented, not hidden failures):
+# - E701/E702: compact single-purpose modules use one-line suites
+# - E402: lazy function-level imports avoid circulars + heavy optional deps + startup cost
+extend-ignore=["E701", "E702", "E402"]
+[tool.mypy]
+python_version="3.12"
+ignore_missing_imports=true

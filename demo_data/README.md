@@ -1,0 +1,1 @@
+Synthetic demo: 10 docs / 5 sources / 20 claims with supporting, contradictory, duplicate, outdated, primary/secondary evidence. Run `python scripts/golden_demo.py`.

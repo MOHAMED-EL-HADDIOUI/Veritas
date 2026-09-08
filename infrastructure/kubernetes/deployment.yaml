@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: veritas-api}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: veritas-api}}
+  template:
+    metadata: {labels: {app: veritas-api}}
+    spec:
+      containers:
+      - {name: api, image: veritas/api:1.0, ports: [{containerPort: 8000}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: veritas-api}
+spec: {selector: {app: veritas-api}, ports: [{port: 8000}]}

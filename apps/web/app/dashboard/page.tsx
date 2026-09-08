@@ -1,0 +1,1 @@
+export default function D(){return(<main className='p-6'>Dashboard: documents, claims, evidence, contradictions, reviews, confidence — see /v1/audit + /metrics</main>)}

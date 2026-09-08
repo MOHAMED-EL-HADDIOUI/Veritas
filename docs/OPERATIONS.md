@@ -1,0 +1,2 @@
+# Operations
+make dev | docker compose -f docker-compose.dev.yml up | Temporal/Kafka durable workflows, DLQ+retry, circuit breakers, OTel->Prometheus/Grafana/Loki/Tempo. Latency: cached<2s, standard<8s, deep<30s, forensic=async.
